@@ -61,12 +61,18 @@ h2 em,h1 em{font-style:italic;color:var(--vinho);font-weight:600}
 .bt svg{width:21px;height:21px;flex:none}
 .bt.cl{background:transparent;color:var(--vinho)}
 .bt.cl:hover{background:var(--vinho);color:#fff}
-.bt.wa{background:#1F7A4D;border-color:#1F7A4D}
-.bt.wa:hover{background:#17603C;border-color:#17603C}
-.aviso{font-size:14px;color:var(--cacau2);margin-top:8px}
+.aviso{font-size:15px;color:var(--cacau2);margin-top:8px}
+/* entrada das seções: só esconde depois da primeira rolagem (print de página inteira e quem não rola nunca veem bloco vazio) */
 .rv{opacity:1}
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
+.rv-on .rv:not(.in){opacity:0;transform:translateY(26px)}
+.rv-on .rv{transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv-on .rv-seq:not(.in){opacity:1;transform:none}
+.rv-on .rv-seq>*{transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv-on .rv-seq:not(.in)>*{opacity:0;transform:translateY(22px)}
+.rv-seq.in>*:nth-child(2){transition-delay:.1s}.rv-seq.in>*:nth-child(3){transition-delay:.2s}.rv-seq.in>*:nth-child(4){transition-delay:.3s}.rv-seq.in>*:nth-child(5){transition-delay:.4s}
+.rv-on .trilho .rv.in{transition-delay:calc(var(--i,0) * .09s)}
+/* números que contam */
+.conta{font-variant-numeric:tabular-nums}
 section{position:relative}
 
 /* ---------- abertura com a marca (modelo _ferramentas/modelo-site/assets-src/abertura-marca.html) ---------- */
@@ -103,17 +109,26 @@ section{position:relative}
 /* ---------- topo ---------- */
 header{position:sticky;top:0;z-index:30;background:var(--po);border-bottom:1px solid var(--linha)}
 .hd{display:flex;align-items:center;gap:14px;min-height:76px}
-.marca-lk{display:flex;align-items:center;min-height:48px;text-decoration:none;flex:none}
+.marca-lk{display:flex;align-items:center;min-height:48px;text-decoration:none;flex:none;margin-right:auto}
 .marca-lk .logo{width:148px;height:auto}
-nav{margin-left:auto}
 nav ul{display:flex;gap:4px;list-style:none}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px}
 nav a:hover{background:var(--po3)}
 .hd-dir{display:flex;align-items:center;gap:10px;margin-left:12px}
-.idioma{display:inline-flex;border:2px solid var(--cacau);border-radius:12px;overflow:hidden;height:46px;flex:none}
-.idioma button{min-width:44px;height:100%;border:0;background:transparent;font:700 14px/1 var(--f-tx);letter-spacing:.04em;cursor:pointer;padding:0 8px}
-.idioma button[aria-pressed="true"]{background:var(--cacau);color:var(--po)}
-.hd-wa{min-height:46px;padding:8px 18px;font-size:15px}
+/* idioma com bandeiras (modelo _ferramentas/modelo-site/assets-src/idioma-bandeiras.html) */
+.lang{display:inline-flex;gap:2px;padding:1.5px;border-radius:999px;border:1.5px solid currentColor;flex:none;color:var(--cacau);--lang-ativo-txt:var(--po)}
+.lang button{display:inline-flex;align-items:center;gap:7px;min-height:40px;min-width:44px;padding:0 11px 0 9px;border:0;border-radius:999px;background:transparent;color:inherit;font:700 15px/1 var(--f-tx);letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:currentColor}
+.lang button[aria-pressed="true"] span{color:var(--lang-ativo-txt,#fff)}
+.lang .flag{width:24px;height:16px;border-radius:3px;flex:none;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.lang button[aria-pressed="true"] .flag{box-shadow:0 0 0 2px var(--lang-ativo-txt,#fff)}
+.lang button:focus-visible{outline:3px solid var(--vinho);outline-offset:2px}
+@media (max-width:400px){.lang button{padding:0 10px}.lang button span{display:none}}
+.hd-wa{min-height:46px;padding:4px 18px 4px 4px;font-size:16px}
+.bt-av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff}
+.ctas .bt-av,.menu .bt-av{margin:-8px 0 -8px -16px}
+.bt.wa{background:#0F7B3F;border-color:#0F7B3F}
+.bt.wa:hover{background:#0B6633;border-color:#0B6633}
 /* menu do celular (modelo _ferramentas/modelo-site/assets-src/menu-celular.html) */
 section[id],main[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
 .menu-bt{display:none;width:46px;height:46px;flex:none;border-radius:12px;border:2px solid currentColor;background:transparent;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -133,9 +148,9 @@ section[id],main[id]{scroll-margin-top:calc(var(--hh,76px) - 1px)}
 html.menu-on,body.menu-on{overflow:hidden}
 body.menu-on header{position:fixed;left:0;right:0;top:0}
 body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala{display:none!important}
-@media (max-width:980px){ nav{display:none} .menu-bt{display:inline-flex} .hd-dir{margin-left:auto} .hd-wa{display:none} }
-@media (max-width:400px){ .hd{gap:8px} .hd-dir{gap:8px;margin-left:auto} .marca-lk .logo{width:118px} .idioma button{min-width:40px;padding:0 6px} }
-@media (max-width:340px){ .marca-lk .logo{width:92px} }
+@media (max-width:980px){ nav{display:none} .menu-bt{display:inline-flex} .hd-dir{margin-left:0} .hd-wa{display:none} }
+@media (max-width:400px){ .hd{gap:8px} .hd-dir{gap:8px} .marca-lk .logo{width:112px} }
+@media (max-width:340px){ .hd{gap:6px} .hd-dir{gap:6px} .marca-lk .logo{width:86px} .lang button{min-width:42px;padding:0 9px} }
 
 /* ---------- hero ---------- */
 .hero{background:var(--po);overflow:hidden;padding:44px 0 70px}
@@ -164,9 +179,9 @@ body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala{display:none!importa
 .cartao{position:absolute;background:var(--branco);border-radius:16px;padding:12px 14px;border:1px solid var(--linha);font-size:15px;line-height:1.35}
 .c-nota{left:-8%;bottom:14%;display:flex;align-items:center;gap:10px}
 .c-nota b{font:700 28px/1 var(--f-tt);color:var(--vinho)}
-.c-agenda{right:-6%;bottom:-4%;width:220px;border-left:5px solid var(--cereja);background:#FBEAF3}
-.c-agenda small{display:block;color:var(--cacau2);font-size:13px}
-.c-agenda strong{display:block;color:#6B1A55;font-size:15px}
+.c-agenda{right:-6%;bottom:-4%;width:236px;border-left:5px solid var(--cereja);background:#FBEAF3}
+.c-agenda small{display:block;color:var(--cacau2);font-size:15px}
+.c-agenda strong{display:block;color:#6B1A55;font-size:16px}
 @media (max-width:860px){
  .hero{padding:26px 0 56px}
  .hero-g{grid-template-columns:minmax(0,1fr);gap:34px}
@@ -192,55 +207,69 @@ body.menu-on .mbar,body.menu-on .wa-flut,body.menu-on .fala{display:none!importa
 .passo{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:24px 22px;margin-bottom:16px}
 .passo h3{display:flex;align-items:center;gap:12px;font-size:25px;margin-bottom:6px}
 .passo h3 .n{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--po);color:var(--vinho);font:700 16px/1 var(--f-tx)}
-.passo>p{font-size:16px;color:var(--cacau2);margin-bottom:14px}
+.passo>p{font-size:17px;color:var(--cacau2);margin-bottom:14px}
 fieldset{border:0;min-width:0}
 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;display:inline-flex}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
-.chip input+span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:999px;border:2px solid var(--linha);background:var(--po2);font-weight:500;font-size:16px;cursor:pointer;transition:border-color .2s,background .2s}
+.chip input+span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:999px;border:2px solid var(--linha);background:var(--po2);font-weight:500;font-size:17px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.chip input+span:hover{border-color:var(--coral);transform:translateY(-2px)}
 .chip input:checked+span{border-color:var(--vinho);background:#F8E3EA;color:var(--vinho2)}
 .chip input:focus-visible+span{outline:3px solid var(--vinho);outline-offset:2px}
 .modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .modo input{position:absolute;opacity:0;width:1px;height:1px}
 .modo{position:relative;display:block}
-.modo input+span{display:grid;gap:4px;height:100%;padding:14px 12px;border-radius:16px;border:2px solid var(--linha);background:var(--po2);cursor:pointer;font-size:15px;line-height:1.3;color:var(--cacau2)}
+.modo input+span{display:grid;gap:4px;height:100%;padding:14px 12px;border-radius:16px;border:2px solid var(--linha);background:var(--po2);cursor:pointer;font-size:15px;line-height:1.3;color:var(--cacau2);transition:border-color .2s,background .2s,transform .2s}
+.modo input+span:hover{border-color:var(--coral);transform:translateY(-2px)}
+.modo small{font-size:15px}
 .modo input+span b{font:600 19px/1.15 var(--f-tt);color:var(--cacau)}
 .modo input+span svg{width:30px;height:30px;color:var(--vinho)}
 .modo input:checked+span{border-color:var(--vinho);background:#F8E3EA}
 .modo input:focus-visible+span{outline:3px solid var(--vinho);outline-offset:2px}
 @media (max-width:520px){.modos{grid-template-columns:minmax(0,1fr)}.modo input+span{grid-template-columns:30px minmax(0,1fr);column-gap:12px;align-items:center}.modo input+span small{grid-column:2}}
 .regua{margin-top:16px}
-.regua label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:16px;margin-bottom:8px}
+.regua label{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600;font-size:17px;margin-bottom:8px}
+/* medidor do pelo: cresce com os dias e mostra quando a cera já pega (o tamanho de um grão de arroz) */
+.pelo{margin-top:14px;display:grid;gap:10px}
+.pelo-pele{position:relative;height:112px;border-radius:16px;background:linear-gradient(180deg,#FBF4EF 0 66%,#F1D3C4 66% 100%);overflow:hidden;border:1px solid var(--linha)}
+.pelo-pele i{position:absolute;bottom:37px;width:2.5px;height:40px;margin-left:-1px;border-radius:2px;background:#4A2E24;transform-origin:50% 100%;transform:rotate(var(--r,25deg)) scaleY(var(--len,.2));transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.pelo-arroz{position:absolute;left:0;right:0;bottom:76px;border-top:2px dashed var(--coral);z-index:1}
+.pelo-arroz b{position:absolute;right:10px;top:-27px;display:flex;align-items:center;gap:6px;font:600 15px/1 var(--f-tx);color:var(--vinho);background:#FBF4EF;padding:3px 6px;border-radius:8px}
+.pelo-arroz b::before{content:"";width:16px;height:7px;border-radius:50%;background:#fff;border:1.5px solid #C9B8A6}
+.pelo-tx{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:var(--cacau)}
+.pelo-tx::before{content:"";width:12px;height:12px;border-radius:50%;flex:none;background:#B9A39A;transition:background .3s}
+.pelo.pega .pelo-tx::before{background:#0F7B3F}
 .regua label output{color:var(--vinho)}
 input[type=range]{width:100%;height:44px;accent-color:var(--vinho);cursor:pointer}
 .evento{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.campo{display:grid;gap:6px;font-weight:600;font-size:16px;min-width:0}
+.campo{display:grid;gap:6px;font-weight:600;font-size:17px;min-width:0}
 .campo input{min-width:0;width:100%;-webkit-appearance:none;appearance:none;min-height:50px;padding:10px 14px;border-radius:14px;border:2px solid var(--linha);background:var(--po2);font:500 17px/1.2 var(--f-tx);color:var(--cacau)}
 .limpa{justify-self:start;background:none;border:0;color:var(--vinho);text-decoration:underline;font-weight:600;font-size:15px;min-height:44px;cursor:pointer;padding:0 4px}
 .dica{margin-top:12px;padding:12px 14px;border-radius:14px;background:#FFF6E8;border:1px solid #F1D9AE;font-size:15px;line-height:1.45}
 /* cardápio */
 .abas{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--po);border-radius:999px;padding:4px;margin-bottom:14px}
-.abas button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:16px;cursor:pointer}
+.abas button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:17px;cursor:pointer}
 .abas button[aria-selected="true"]{background:var(--cacau);color:var(--po)}
 .grupo-t{font:600 14px/1.3 var(--f-tx);letter-spacing:.08em;text-transform:uppercase;color:var(--malva);margin:14px 0 8px}
 .lista{display:grid;gap:8px}
 .item{position:relative;display:block}
 .item input{position:absolute;opacity:0;width:1px;height:1px}
-.item input+span{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;border:2px solid var(--linha);background:var(--po2);cursor:pointer;font-size:16px;line-height:1.3}
+.item input+span{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;border:2px solid var(--linha);background:var(--po2);cursor:pointer;font-size:17px;line-height:1.3;transition:border-color .2s,background .2s,transform .2s}
+.item input+span:hover{border-color:var(--coral);transform:translateX(3px)}
 .item input+span::before{content:"";width:22px;height:22px;border-radius:7px;border:2px solid var(--malva);background:var(--branco)}
 .item input:checked+span{border-color:var(--vinho);background:#F8E3EA}
 .item input:checked+span::before{background:var(--vinho) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--vinho)}
 .item input:focus-visible+span{outline:3px solid var(--vinho);outline-offset:2px}
 .it-n{min-width:0}
-.it-n small{display:block;color:var(--cacau2);font-size:14px}
-.it-n em{font-style:normal;color:#1F7A4D;font-weight:600}
+.it-n small{display:block;color:var(--cacau2);font-size:15px}
+.it-n em{font-style:normal;color:#0F6B37;font-weight:600}
 .it-p{font:700 18px/1 var(--f-tx);color:var(--vinho);white-space:nowrap}
 .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
-.areas .item input+span{grid-template-columns:20px minmax(0,1fr) auto;padding:10px 12px;font-size:15px}
+.areas .item input+span{grid-template-columns:20px minmax(0,1fr) auto;padding:10px 12px;font-size:16px}
 .areas .item input+span::before{width:18px;height:18px;border-radius:6px}
 @media (max-width:400px){.areas{grid-template-columns:minmax(0,1fr)}}
-.fonte{font-size:14px;color:var(--cacau2);margin-top:12px}
+.fonte{font-size:15px;color:var(--cacau2);margin-top:12px}
 /* calendário */
 .cal-col{position:sticky;top:calc(var(--hh,76px) + 16px)}
 .cal{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:20px 18px 18px;overflow:hidden}
@@ -251,43 +280,50 @@ input[type=range]{width:100%;height:44px;accent-color:var(--vinho);cursor:pointe
 .cal-nav.ant svg{transform:rotate(180deg)}
 .cal-nav:disabled{opacity:.35;cursor:default}
 .semana,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.semana span{text-align:center;font:600 13px/1.2 var(--f-tx);color:var(--cacau2);padding-bottom:6px}
-.dia{position:relative;min-width:0;aspect-ratio:1/1;min-height:40px;border:0;border-radius:12px;background:var(--po2);font:600 16px/1 var(--f-tx);color:var(--cacau);cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.semana span{text-align:center;font:600 14px/1.2 var(--f-tx);color:var(--cacau2);padding-bottom:6px}
+.dia{position:relative;min-width:0;aspect-ratio:1/1;min-height:40px;border:0;border-radius:12px;background:var(--po2);font:600 17px/1 var(--f-tx);color:var(--cacau);cursor:pointer;display:grid;place-items:center;transition:transform .15s}
 .dia:hover:not(:disabled){transform:scale(1.06)}
-.dia small{position:absolute;top:4px;left:0;right:0;text-align:center;font:600 10px/1 var(--f-tx);color:var(--cacau2);letter-spacing:.02em}
-.dia.passado{background:transparent;color:#B9A39A;cursor:default}
-.dia.fechado{background:transparent;color:#B9A39A;text-decoration:line-through;cursor:default}
+.dia.passado{background:transparent;color:#8F7A71;cursor:default}
+.dia.fechado{background:transparent;color:#8F7A71;text-decoration:line-through;cursor:default}
+/* os dias que mudam de cor depois de uma escolha piscam uma vez (só transform/opacity) */
+.dia.muda{animation:diaMuda .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--k,0) * 12ms)}
+@keyframes diaMuda{from{transform:scale(.7);opacity:.3}to{transform:none;opacity:1}}
 .dia.cresce{background:repeating-linear-gradient(135deg,#F3DDD4 0 5px,#FBF4EF 5px 10px)}
 .dia.pronta{background:#F6D7E0}
-.dia.melhor{background:var(--cereja);color:#fff}
-.dia.melhor small{color:#fff}
-.dia.hoje{box-shadow:inset 0 0 0 2px var(--cacau)}
+.dia.melhor{background:#B8336A;color:#fff}
+.dia.hoje{box-shadow:inset 0 0 0 2.5px var(--cacau)}
 .dia.evento::after{content:"";position:absolute;bottom:5px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--vinho)}
 .dia.melhor.evento::after{background:#fff}
 .dia.esc{background:var(--cacau);color:var(--po);box-shadow:0 0 0 3px var(--coral)}
-.dia.esc small{color:var(--po)}
-.legenda{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:14px;color:var(--cacau2)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:15px;color:var(--cacau2)}
 .legenda span{display:inline-flex;align-items:center;gap:7px}
 .legenda i{width:16px;height:16px;border-radius:5px;flex:none}
 .l-cresce{background:repeating-linear-gradient(135deg,#F3DDD4 0 4px,#FBF4EF 4px 8px);border:1px solid #EAD3C9}
-.l-pronta{background:#F6D7E0}.l-melhor{background:var(--cereja)}.l-esc{background:var(--cacau)}
+.l-pronta{background:#F6D7E0}.l-melhor{background:#B8336A}.l-esc{background:var(--cacau)}.l-hoje{box-shadow:inset 0 0 0 2.5px var(--cacau);background:var(--po2)}
 .l-evento{background:var(--vinho);border-radius:50%!important;width:10px!important;height:10px!important}
 .linha-t{list-style:none;margin-top:16px;display:grid;gap:0;border-top:1px dashed var(--linha)}
-.linha-t li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--linha);font-size:16px}
+.linha-t li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--linha);font-size:17px}
 .linha-t b{font-weight:600;color:var(--vinho);white-space:nowrap}
 .resumo{margin-top:16px;background:var(--cacau);color:var(--po);border-radius:var(--raio);padding:20px}
 .resumo h3{font-size:24px;color:#fff;margin-bottom:8px}
 .res-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:10px}
 .res-tot b{font:700 34px/1 var(--f-tt);color:#fff}
-.res-tot span{color:#EBD3CB;font-size:16px}
-.res-msg{white-space:pre-wrap;background:#4A3128;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;color:#FBEFEA;max-height:230px;overflow:auto;overflow-wrap:anywhere}
+.res-tot span{color:#EBD3CB;font-size:17px}
+.res-msg{white-space:pre-wrap;background:#4A3128;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.5;color:#FBEFEA;max-height:250px;overflow:auto;overflow-wrap:anywhere}
 .res-bts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
 .res-bts .bt{width:100%;white-space:normal}
 .res-bts .bt.cl{color:var(--po);border-color:#B99286}
 .res-bts .bt.cl:hover{background:var(--po);color:var(--cacau)}
 .res-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .resumo .aviso{color:#E6CBC2}
+.prova{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;line-height:1.4;color:var(--cacau2)}
+.prova::before{content:"";width:10px;height:10px;flex:none;border-radius:70% 0 70% 0;background:var(--coral)}
+.resumo .prova{color:#F3DED7}
+.final .prova{justify-content:center;color:#FBE3EA}
+.bloco-wa{display:grid;justify-items:start;gap:0;margin-top:6px}
+.bloco-wa .prova{margin-top:10px;margin-bottom:10px}
 @media (max-width:900px){.ag-g{grid-template-columns:minmax(0,1fr)}.cal-col{position:static}}
+@media (max-width:340px){.abas button{padding:0 14px;white-space:nowrap}}
 @media (max-width:360px){.cal{padding:16px 10px}.semana,.dias{gap:3px}.dia{border-radius:9px;font-size:15px}.res-2{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- os quatro fantasmas ---------- */
@@ -302,9 +338,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--vinho);cursor:pointe
 .seta svg{width:20px;height:20px}
 .seta.ant svg{transform:rotate(180deg)}
 .seta:disabled{opacity:.3;cursor:default}
-.fant{background:var(--po2);border-radius:var(--raio);padding:22px 20px 24px;border:1px solid var(--linha);display:flex;flex-direction:column;gap:10px}
-.fant svg{width:84px;height:84px;color:var(--vinho)}
-.fant .quando{align-self:flex-start;font:600 13px/1.2 var(--f-tx);letter-spacing:.06em;text-transform:uppercase;background:var(--branco);color:var(--malva);border-radius:999px;padding:7px 12px}
+.fant{background:var(--po2);border-radius:var(--raio);padding:22px 20px 24px;border:1px solid var(--linha);display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s,background .25s}
+.fant:hover{transform:translateY(-6px);border-color:var(--coral);background:#fff}
+.fant svg{width:84px;height:84px;color:var(--vinho);transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.fant:hover svg{transform:rotate(-6deg) scale(1.06)}
+.fant .quando{align-self:flex-start;font:600 14px/1.25 var(--f-tx);letter-spacing:.05em;text-transform:uppercase;background:var(--branco);color:#7A4A65;border-radius:999px;padding:7px 12px}
 .fant h3{font-size:27px}
 .fant .habito{font-style:italic;font-family:var(--f-tt);font-size:19px;color:var(--vinho)}
 .fant p{font-size:17px;color:var(--cacau2)}
@@ -314,7 +352,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--vinho);cursor:pointe
 .prim h3{font-size:clamp(28px,3.6vw,40px);color:#fff;margin-bottom:12px}
 .prim p{color:#EBD3CB}
 .prim blockquote{font:italic 400 20px/1.45 var(--f-tt);border-left:3px solid var(--coral);padding-left:16px;margin-bottom:14px;color:#fff}
-.prim cite{display:block;font:500 14px/1.3 var(--f-tx);font-style:normal;color:#D9B9AF;margin-top:6px}
+.prim cite{display:block;font:500 15px/1.3 var(--f-tx);font-style:normal;color:#E3C6BD;margin-top:6px}
 .prim .bt{margin-top:18px}
 @media (max-width:860px){.prim{grid-template-columns:minmax(0,1fr);padding:26px 20px}.trilho{grid-auto-columns:82%}}
 
@@ -341,15 +379,23 @@ input[type=range]{width:100%;height:44px;accent-color:var(--vinho);cursor:pointe
 .aval{padding:92px 0;background:var(--branco);overflow:hidden}
 @supports (overflow:clip){.aval{overflow:clip}}
 .av-num{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 30px}
-.av-num div{background:var(--po);border-radius:18px;padding:14px 18px;min-width:0}
+.av-num>div{background:var(--po);border-radius:18px;padding:14px 18px;min-width:0;transition:transform .25s}
+.av-num>div:hover{transform:translateY(-4px)}
 .av-num b{display:block;font:700 32px/1 var(--f-tt);color:var(--vinho)}
-.av-num span{font-size:15px;color:var(--cacau2)}
+.av-num span{font-size:16px;color:var(--cacau2)}
+.estrelas{display:grid;gap:8px;max-width:520px;margin:-10px 0 30px}
+.estrelas p{font-size:16px;color:var(--cacau2)}
+.barra5{height:12px;border-radius:999px;background:var(--po);overflow:hidden}
+.barra5 i{display:block;height:100%;border-radius:999px;background:var(--vinho);transform-origin:0 50%;transform:scaleX(var(--p,.991))}
+.rv-on .estrelas:not(.in) .barra5 i{transform:scaleX(0)}
+.rv-on .estrelas .barra5 i{transition:transform 1.4s .3s cubic-bezier(.2,.8,.2,1)}
 .av-tr{grid-auto-columns:minmax(280px,calc((100% - 32px)/3))}
-.depo{background:var(--po2);border:1px solid var(--linha);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.depo{background:var(--po2);border:1px solid var(--linha);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
+.depo:hover{transform:translateY(-6px);border-color:var(--coral)}
 .depo q{font:400 20px/1.45 var(--f-tt);quotes:"\201C" "\201D"}
-.depo .est{color:var(--cereja);letter-spacing:3px;font-size:16px}
+.depo .est{color:var(--vinho);letter-spacing:3px;font-size:16px}
 .depo cite{margin-top:auto;font-style:normal;font-size:15px;color:var(--cacau2)}
-.depo .pt-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;background:#E6F2EA;color:#1F6B44;border-radius:999px;padding:4px 10px}
+.depo .pt-tag{align-self:flex-start;font-size:13px;font-weight:700;letter-spacing:.08em;background:#E6F2EA;color:#1F6B44;border-radius:999px;padding:4px 10px}
 @media (max-width:860px){.av-tr{grid-auto-columns:86%}}
 
 /* ---------- o estúdio / visita ---------- */
@@ -358,7 +404,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--vinho);cursor:pointe
 .vi-fotos figure{position:relative;border-radius:24px;overflow:hidden;background:var(--po3);aspect-ratio:18/7}
 .vi-fotos figure:nth-child(2){border-radius:24px 24px 90px 24px}
 .vi-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vi-fotos figcaption{position:absolute;left:12px;bottom:12px;background:var(--branco);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.vi-fotos figcaption{position:absolute;left:12px;bottom:12px;background:var(--branco);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:500}
 @media (max-width:720px){.vi-fotos{grid-template-columns:minmax(0,1fr)}}
 .vi-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
 .vi-g>*{min-width:0}
@@ -369,12 +415,18 @@ input[type=range]{width:100%;height:44px;accent-color:var(--vinho);cursor:pointe
 .horas{margin-top:26px;background:var(--branco);border-radius:20px;padding:18px 20px}
 .horas h3{font-size:22px;margin-bottom:8px}
 .horas ul{list-style:none}
-.horas li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--linha);font-size:16px}
+.horas li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--linha);font-size:17px}
 .horas li.hoje{font-weight:700;color:var(--vinho)}
-.mapa{border-radius:24px;overflow:hidden;min-height:340px;background:var(--po3);border:6px solid var(--branco)}
-.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+/* mapa: o cartão de reserva fica sempre embaixo; o iframe só entra quando a caixa chega perto da tela */
+.mapa{position:relative;border-radius:24px;overflow:hidden;min-height:340px;background:var(--po3);border:6px solid var(--branco)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.mapa-res{position:relative;display:grid;align-content:end;gap:10px;height:100%;min-height:328px;padding:24px;background:linear-gradient(180deg,rgba(50,28,20,.1),rgba(50,28,20,.86)),url(img/parede.jpg) center/cover}
+.mapa-res .m-sel{position:absolute;top:18px;left:18px;width:64px;height:64px}
+.mapa-res b{font:600 26px/1.15 var(--f-tt);color:#fff}
+.mapa-res>span{font-size:16px;color:#fff;background:rgba(50,28,20,.86);justify-self:start;padding:2px 8px;border-radius:6px}
+.mapa-res .bt{justify-self:start;margin-top:6px;background:#fff;color:var(--vinho);border-color:#fff}
 .vi-bts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
-.vi-bts .bt{width:100%;padding:10px 12px;font-size:16px;white-space:normal}
+.vi-bts .bt{width:100%;padding:10px 12px;font-size:17px;white-space:normal}
 .vi-bts .bt.wa{grid-column:1/-1}
 @media (max-width:860px){.vi-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:460px){.vi-bts{grid-template-columns:minmax(0,1fr)}}
@@ -384,34 +436,81 @@ input[type=range]{width:100%;height:44px;accent-color:var(--vinho);cursor:pointe
 .final h2{color:#fff;max-width:16ch;margin:0 auto 16px}
 .final h2 em{color:#FFD3DD}
 .final p{color:#F6D6DE;max-width:44ch;margin:0 auto 26px}
-.final .bt{background:#fff;color:var(--vinho);border-color:#fff}
-.final .bt:hover{background:var(--po)}
+.final .bt{background:#0F7B3F;color:#fff;border-color:#fff;min-height:64px;padding:6px 26px 6px 6px;font-size:19px}
+.final .bt:hover{background:#0B6633;border-color:#fff}
+.final .bt-av{width:50px;height:50px}
 .final .aviso{color:#F2C4D0}
-footer{background:var(--cacau);color:#EBD3CB;padding:56px 0 30px;font-size:16px}
+footer{background:var(--cacau);color:#EBD3CB;padding:56px 0 30px;font-size:17px}
 .ft-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:30px}
 .ft-g>*{min-width:0}
 footer .logo{width:190px}
-footer h4{font:600 14px/1.3 var(--f-tx);letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+footer h4{font:600 15px/1.3 var(--f-tx);letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-bottom:10px}
 footer ul{list-style:none;display:grid;gap:2px}
 footer a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;overflow-wrap:anywhere}
 footer a:hover{color:#fff;text-decoration:underline}
 footer a svg{width:18px;height:18px;flex:none}
-.ft-base{margin-top:34px;padding-top:20px;border-top:1px solid #4E352C;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px}
-.ft-base a{min-height:44px}
+/* última linha (modelo _ferramentas/modelo-site/assets-src/rodape-credito.html) */
+.rod-fim{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-top:32px;padding-top:20px;border-top:1px solid #5A3F35;font-size:15px;line-height:1.5}
+.rod-fim p{margin:0}
+.rod-fim a{display:inline;min-height:0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.rod-fim{flex-direction:column;align-items:flex-start;gap:6px}}
 @media (max-width:860px){.ft-g{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- WhatsApp fixo ---------- */
-.wa-flut{position:fixed;right:22px;bottom:22px;z-index:25;width:62px;height:62px;border-radius:50%;background:#1F7A4D;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 10px 24px rgba(50,28,20,.25);transition:transform .2s}
-.wa-flut:hover{transform:scale(1.07)}
-.wa-flut svg{width:32px;height:32px}
-.mbar{display:none}
-@media (max-width:640px){
- .wa-flut{display:none}
- .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:26;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--po);border-top:1px solid var(--linha)}
- .mbar .bt{min-height:50px;padding:8px 10px;font-size:16px;white-space:normal;width:100%}
- footer{padding-bottom:110px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.traco path{stroke-dashoffset:0}.petala{display:none}html{scroll-behavior:auto}}
+/* ---------- WhatsApp que leva ao clique (modelo _ferramentas/modelo-site/assets-src/whatsapp-cta.html) ---------- */
+:root{--wa:#0F7B3F;--wa-hover:#0B6633}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--po);border-top:1px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility 0s .35s}
+.dock.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;min-width:0;border-radius:16px;font:700 16px/1.15 var(--f-tx);text-decoration:none;text-align:left}
+.dock .dock-2{border:2px solid var(--vinho);color:var(--vinho);padding:4px 8px;text-align:center}
+.dock .dock-2 svg{width:20px;height:20px;flex:none}
+.dock .dock-wa{position:relative;overflow:hidden;background:var(--wa);color:#fff;padding:4px 10px 4px 6px;justify-content:flex-start}
+.dock-av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff}
+.dock-wa>span{min-width:0}
+.dock-wa .dock-rot{display:block;transition:opacity .2s}
+.dock-wa small{display:block;font-weight:500;font-size:14px;line-height:1.2;color:#E2F4E8}
+.dock-wa.troca .dock-rot,.wa-flut.troca .dock-rot{opacity:0}
+.dock-wa.brilho::after,.wa-flut.brilho::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:waBrilho 1.1s .2s ease-out 1}
+@keyframes waBrilho{to{transform:translateX(100%)}}
+.wa-flut{position:fixed;right:24px;bottom:24px;z-index:25;display:none;align-items:center;gap:10px;min-height:60px;padding:6px 22px 6px 6px;border-radius:999px;background:var(--wa);color:#fff;font:700 17px/1.15 var(--f-tx);text-decoration:none;overflow:hidden;box-shadow:0 10px 24px rgba(50,28,20,.22);transform:translateY(140%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility 0s .35s,background .2s}
+.wa-flut.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1),background .2s}
+.wa-flut:hover{background:var(--wa-hover)}
+.wa-flut .dock-av{width:48px;height:48px}
+.wa-flut small{display:block;font-weight:500;font-size:14px;color:#E2F4E8}
+@media (min-width:900px){.dock{display:none}.wa-flut{display:inline-flex}}
+@media (max-width:899px){footer{padding-bottom:40px}}
+@media (max-width:359px){.dock-wa small{display:none}.dock{grid-template-columns:60px minmax(0,1fr)}.dock-2 span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.dock .dock-2 svg{width:24px;height:24px}}
+body.menu-on .dock,body.menu-on .wa-flut{display:none!important}
+
+/* ---------- assinatura: a cera espalha, agarra o pelo e sai de uma vez ---------- */
+.tira{padding:74px 0 70px;background:var(--po2);overflow:hidden}
+@supports (overflow:clip){.tira{overflow:clip}}
+.tira-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.tira-g>*{min-width:0}
+.tira-txt{display:grid;gap:12px}
+.pele{position:relative;display:block;width:100%;height:200px;border:0;padding:0;border-radius:28px;background:linear-gradient(180deg,#F6DED2,#EFCFBF);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@supports (overflow:clip){.pele{overflow:clip}}
+.pele:focus-visible{outline:3px solid var(--vinho);outline-offset:4px}
+.pele-liso{position:absolute;inset:0;display:grid;place-items:center;font:italic 600 clamp(40px,7vw,64px)/1 var(--f-tt);color:var(--vinho);opacity:0;transform:scale(.9);transition:opacity .5s .25s,transform .6s .25s cubic-bezier(.2,.9,.3,1.3)}
+.pele-brilho{position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%);opacity:0}
+.cera{position:absolute;inset:0;transform-origin:0 50%;transition:transform .5s cubic-bezier(.7,0,.85,.4),opacity .2s .4s}
+.cera-pelos i{position:absolute;width:2.5px;border-radius:2px;background:#4A2E24;transform-origin:50% 100%}
+.cera-camada{position:absolute;left:5%;right:5%;top:24%;bottom:22%;border-radius:22px;background:linear-gradient(180deg,#F3C988,#DDA04F);opacity:.88;transform-origin:0 50%;transform:scaleX(0)}
+.cera-camada::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;border-radius:22px 6px 6px 22px;background:#C98A3C}
+.espatula{position:absolute;left:5%;top:6%;width:64px;height:150px;transform-origin:50% 90%;pointer-events:none}
+.tira-dica{grid-column:2;font-size:15px;color:var(--cacau2);display:flex;align-items:center;gap:8px}
+.tira-dica::before{content:"";width:10px;height:10px;border-radius:70% 0 70% 0;background:var(--coral);flex:none}
+/* sem JS ou com movimento reduzido: só o resultado, a pele lisa */
+html:not(.js) .cera,html:not(.js) .espatula{display:none}
+html:not(.js) .pele-liso{opacity:1;transform:none}
+.pele.puxou .cera{transform:translate(-112%,-14px) rotate(-7deg)}
+.pele.puxou .espatula{opacity:0;transition:opacity .2s}
+.pele.puxou .pele-liso{opacity:1;transform:none}
+.pele.puxou .pele-brilho{animation:brilhoPele 1s .45s ease-out 1}
+@keyframes brilhoPele{0%{opacity:1;transform:translateX(-120%)}100%{opacity:1;transform:translateX(280%)}}
+.pele.volta .cera,.pele.volta .pele-liso,.pele.volta .espatula{transition:none}
+@media (max-width:860px){.tira{padding:56px 0}.tira-g{grid-template-columns:minmax(0,1fr);gap:24px}.tira-dica{grid-column:1}.pele{height:170px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.traco path{stroke-dashoffset:0}.petala{display:none}html{scroll-behavior:auto}.cera,.espatula{display:none}.pele-liso{opacity:1;transform:none}.rv-on .rv:not(.in),.rv-on .rv-seq:not(.in)>*{opacity:1;transform:none}.pelo-pele i{transition:none}}
 </style>
 </head>
 <body>
@@ -432,8 +531,11 @@ footer a svg{width:18px;height:18px;flex:none}
    <li><a href="#visita" data-t="n5">Find us</a></li>
   </ul></nav>
   <div class="hd-dir">
-   <div class="idioma" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div>
-   <a class="bt wa hd-wa js-wa" href="#" data-origem="topo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span>WhatsApp</span></a>
+   <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#B22234"/><path d="M0 2.31h30M0 5.38h30M0 8.46h30M0 11.54h30M0 14.62h30M0 17.69h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.2" cy="2" r=".6"/><circle cx="5.1" cy="2" r=".6"/><circle cx="8" cy="2" r=".6"/><circle cx="10.9" cy="2" r=".6"/><circle cx="3.6" cy="4.2" r=".6"/><circle cx="6.5" cy="4.2" r=".6"/><circle cx="9.4" cy="4.2" r=".6"/><circle cx="2.2" cy="6.4" r=".6"/><circle cx="5.1" cy="6.4" r=".6"/><circle cx="8" cy="6.4" r=".6"/><circle cx="10.9" cy="6.4" r=".6"/><circle cx="3.6" cy="8.6" r=".6"/><circle cx="6.5" cy="8.6" r=".6"/><circle cx="9.4" cy="8.6" r=".6"/></g></svg><span>EN</span></button>
+    <button type="button" data-lang="pt" aria-pressed="false" title="Português" aria-label="Português"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009C3B"/><path d="M15 2.2 27.6 10 15 17.8 2.4 10z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.7" fill="#002776"/><path d="M10.5 9.1c3.1-.7 6.6-.2 9.1 1.6" stroke="#fff" stroke-width="1" fill="none"/></svg><span>PT</span></button>
+   </div>
+   <a class="bt wa hd-wa js-wa" href="#" data-origem="topo" data-wa="geral"><img class="bt-av" src="img/helen-80.jpg" srcset="img/helen-80.jpg 1x, img/helen-160.jpg 2x" alt="" width="38" height="38"><span data-t="waHelen">Message Helen</span></a>
    <button class="menu-bt" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
   </div>
  </div>
@@ -448,7 +550,7 @@ footer a svg{width:18px;height:18px;flex:none}
   <li><a href="#visita"><span data-t="n5">Find us</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
  </ul>
  <div class="bts">
-  <a class="bt wa js-wa" href="#" data-origem="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="waHelen">WhatsApp Helen</span></a>
+  <a class="bt wa js-wa" href="#" data-origem="menu" data-wa="geral"><img class="bt-av" src="img/helen-80.jpg" srcset="img/helen-80.jpg 1x, img/helen-160.jpg 2x" alt="" width="38" height="38"><span data-t="waHelen">Message Helen</span></a>
   <a class="bt cl" href="https://www.instagram.com/helenwaxingstudio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@helenwaxingstudio</span></a>
  </div>
 </div>
@@ -462,7 +564,7 @@ footer a svg{width:18px;height:18px;flex:none}
    <p class="lead" data-t="lead">Brazilian waxing specialist on the second floor of 38 Dame Street. Tell us when you last shaved or waxed, see the day you're ready and the prices, and send it all to Helen on WhatsApp.</p>
    <div class="ctas">
     <a class="bt" href="#agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-t="ctaPlan">Plan my wax</span></a>
-    <a class="bt cl js-wa" href="#" data-origem="hero"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="waHelen">WhatsApp Helen</span></a>
+    <a class="bt wa js-wa hero-wa" href="#" data-origem="hero" data-wa="geral"><img class="bt-av" src="img/helen-80.jpg" srcset="img/helen-80.jpg 1x, img/helen-160.jpg 2x" alt="" width="38" height="38"><span data-t="waHelen">Message Helen</span></a>
    </div>
   </div>
   <div class="hero-foto">
@@ -486,9 +588,26 @@ footer a svg{width:18px;height:18px;flex:none}
  <span class="dup" aria-hidden="true" data-t="pv1">5.0 on Google</span><span class="dup" aria-hidden="true" data-t="pv2">555 five-star reviews on Fresha</span><span class="dup" aria-hidden="true" data-t="pv3">5.0 on Treatwell</span><span class="dup" aria-hidden="true" data-t="pv4">English and Português</span><span class="dup" aria-hidden="true" data-t="pv5">Waxing for her and for him</span><span class="dup" aria-hidden="true" data-t="pv6">Monday to Saturday, 9am to 7pm</span>
 </div></div>
 
-<section class="agenda" id="agenda">
+<section class="tira" id="tira" data-dock="geral">
+ <div class="wrap tira-g">
+  <div class="tira-txt rv rv-seq">
+   <p class="olho" data-t="tiOlho">What Helen does all day</p>
+   <h2 data-th="tiTit">Spread, grip, <em>pull.</em></h2>
+   <p class="sub" data-t="tiSub">The wax has to hold the hair to take it out by the root, and it only holds once the hair is about the length of a grain of rice. That's why the planner below counts the days.</p>
+  </div>
+  <button type="button" class="pele" id="pele" aria-label="Pull the wax" data-t-aria="tiAria">
+   <span class="pele-liso" aria-hidden="true" data-t="tiLiso">smooth</span>
+   <span class="pele-brilho" aria-hidden="true"></span>
+   <span class="cera" aria-hidden="true"><span class="cera-pelos" id="pelos-tira"></span><span class="cera-camada" id="cera-camada"></span></span>
+   <svg class="espatula" id="espatula" viewBox="0 0 64 150" aria-hidden="true"><path d="M24 8c0-4 4-6 8-6s8 2 8 6l3 98c0 3-2 5-5 5H26c-3 0-5-2-5-5z" fill="#E8CFA6" stroke="#B8946A" stroke-width="2"/><path d="M22 104h20v34c0 6-4 10-10 10s-10-4-10-10z" fill="#DDA04F"/></svg>
+  </button>
+  <p class="tira-dica" data-t="tiDica">Tap the skin to see it again.</p>
+ </div>
+</section>
+
+<section class="agenda" id="agenda" data-dock="agenda">
  <div class="wrap">
-  <div class="ag-topo rv">
+  <div class="ag-topo rv rv-seq">
    <p class="olho" data-t="agOlho">Your wax planner</p>
    <h2 data-th="agTit">When can I <em>book?</em></h2>
    <p class="sub" data-t="agSub">Wax needs a little growth to grip, so the day you shaved matters. Answer three quick questions, the calendar lights up the days you're ready, and the message goes to Helen with everything she needs.</p>
@@ -514,6 +633,10 @@ footer a svg{width:18px;height:18px;flex:none}
       <label for="dias"><span id="regua-t">When did you shave?</span><output id="regua-v" for="dias">5 days ago</output></label>
       <input type="range" id="dias" min="0" max="28" value="5" step="1">
      </div>
+     <div class="pelo" id="pelo">
+      <div class="pelo-pele" id="pelo-pele" aria-hidden="true"><span class="pelo-arroz"><b data-t="arroz">grain of rice</b></span></div>
+      <p class="pelo-tx" id="pelo-tx" aria-live="polite"></p>
+     </div>
     </div>
     <div class="passo rv">
      <h3><span class="n">3</span><span data-t="p3t">Anything coming up?</span></h3>
@@ -530,7 +653,7 @@ footer a svg{width:18px;height:18px;flex:none}
       <p class="dica" id="ev-dica" hidden></p>
      </div>
     </div>
-    <div class="passo rv" id="precos">
+    <div class="passo rv" id="precos" data-dock="preco">
      <h3><span class="n">4</span><span data-t="p4t">What are we waxing?</span></h3>
      <p data-t="p4s">Prices from Helen's menu on Fresha. Packages cost less than the areas on their own.</p>
      <div class="abas" role="tablist" aria-label="Menu">
@@ -540,6 +663,7 @@ footer a svg{width:18px;height:18px;flex:none}
      <div id="cardapio" role="tabpanel"></div>
      <p class="dica" id="combo" hidden></p>
      <p class="fonte" data-t="fonte">Prices and times as published on Fresha (30 November 2026). Helen confirms on WhatsApp.</p>
+     <div class="bloco-wa"><a class="bt wa js-wa" href="#" data-origem="precos" data-wa="preco"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="waPreco">Ask Helen about a price</span></a></div>
     </div>
     <div class="passo rv">
      <h3><span class="n">5</span><span data-t="p5t">Best time for you?</span></h3>
@@ -567,6 +691,7 @@ footer a svg{width:18px;height:18px;flex:none}
       <span><i class="l-melhor"></i><span data-t="lg3">best days</span></span>
       <span><i class="l-evento"></i><span data-t="lg4">your date</span></span>
       <span><i class="l-esc"></i><span data-t="lg5">your pick</span></span>
+      <span><i class="l-hoje"></i><span data-t="lg6">today</span></span>
      </div>
      <ul class="linha-t" id="linha-t"></ul>
     </div>
@@ -574,8 +699,9 @@ footer a svg{width:18px;height:18px;flex:none}
      <h3 data-t="resT">Your message to Helen</h3>
      <div class="res-tot"><b id="res-preco">€0</b><span id="res-tempo"></span></div>
      <div class="res-msg" id="res-msg"></div>
+     <p class="prova" data-t="provaRes">Helen speaks English and Portuguese (Treatwell)</p>
      <div class="res-bts">
-      <a class="bt wa js-wa" href="#" data-origem="planner" id="res-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="resWa">Send to Helen on WhatsApp</span></a>
+      <a class="bt wa js-wa" href="#" data-origem="planner" data-wa="resultado" id="res-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="resWa">Send to Helen on WhatsApp</span></a>
       <div class="res-2">
        <a class="bt cl" href="https://www.fresha.com/a/helen-waxing-studio-dublin-dame-street-38-ozvvf3re/all-offer?menu=true&amp;pId=1399462" target="_blank" rel="noopener" id="res-fresha" data-t="resFresha">Book on Fresha</a>
        <button type="button" class="bt cl" id="res-copia" data-t="resCopia">Copy message</button>
@@ -588,10 +714,10 @@ footer a svg{width:18px;height:18px;flex:none}
  </div>
 </section>
 
-<section class="haunts" id="cuidados">
+<section class="haunts" id="cuidados" data-dock="cuidados">
  <div class="wrap">
   <div class="hn-topo">
-   <div class="rv">
+   <div class="rv rv-seq">
     <p class="olho" data-t="hnOlho">Prep &amp; care</p>
     <h2 data-th="hnTit">The four habits that <em>haunt</em> a wax</h2>
     <p class="sub" data-t="hnSub">Straight from Helen's October post. Each one has its moment on your countdown, so here's what to do instead.</p>
@@ -599,28 +725,28 @@ footer a svg{width:18px;height:18px;flex:none}
    <div class="setas"><button type="button" class="seta ant" data-trilho="tr-fant" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="seta prox" data-trilho="tr-fant" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
   <div class="car"><div class="trilho" id="tr-fant">
-   <article class="fant rv">
+   <article class="fant rv" style="--i:0">
     <svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 30c0-12 9-20 22-20s22 8 22 20v34l-6-5-5 5-5-5-6 5-6-5-5 5-5-5-6 5z"/><path d="M32 28l5 3M52 28l-5 3"/><path d="M36 42h12"/><path d="M38 42v6M46 42v6"/><rect x="58" y="44" width="18" height="6" rx="2" transform="rotate(-30 58 44)"/></svg>
     <span class="quando" data-t="f1q">From today until your wax</span>
     <h3 data-t="f1t">The Shave Vampire</h3>
     <p class="habito" data-t="f1h">Shaving right before your appointment.</p>
     <p data-t="f1p">Put the razor down. Wax grips hair that's grown a little, roughly the length of a grain of rice, so the planner counts the days for you.</p>
    </article>
-   <article class="fant rv">
+   <article class="fant rv" style="--i:1">
     <svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 66V36a20 20 0 0 1 40 0v30l-6-5-7 5-7-5-7 5-7-5z"/><circle cx="27" cy="36" r="2.5" fill="currentColor"/><circle cx="41" cy="36" r="2.5" fill="currentColor"/><rect x="50" y="46" width="24" height="22" rx="4"/><path d="M50 53h24M56 42v7M68 42v7M58 61l4 3 6-7"/></svg>
     <span class="quando" data-t="f2q">After you book</span>
     <h3 data-t="f2t">The Appointment Ghost</h3>
     <p class="habito" data-t="f2h">Disappearing after booking.</p>
     <p data-t="f2p">Plans change. A quick WhatsApp to Helen frees the slot for someone else, and you get a new day without fuss.</p>
    </article>
-   <article class="fant rv">
+   <article class="fant rv" style="--i:2">
     <svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 44h48l-4 24a6 6 0 0 1-6 5H28a6 6 0 0 1-6-5z"/><path d="M14 44h56"/><path d="M30 36c0-4 4-4 4-8M42 34c0-4 4-4 4-8M54 36c0-4 4-4 4-8"/><path d="M60 14l-8 24"/><path d="M56 10l10 4"/></svg>
     <span class="quando" data-t="f3q">The first day or two after</span>
     <h3 data-t="f3t">The Aftercare Witch</h3>
     <p class="habito" data-t="f3h">Ignoring everything your waxer told you.</p>
     <p data-t="f3p">The usual advice: skip hot baths, saunas, the gym and sunbeds for a day or two, and wear something loose. Helen tells you what suits your skin.</p>
    </article>
-   <article class="fant rv">
+   <article class="fant rv" style="--i:3">
     <svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 70c-4-10 0-20 8-24-6-4-6-14 2-18 4-8 16-8 20 0 8 4 8 14 2 18 8 4 12 14 8 24"/><circle cx="35" cy="30" r="3" fill="currentColor"/><circle cx="49" cy="30" r="3" fill="currentColor"/><path d="M36 40c4 3 8 3 12 0"/><path d="M14 54l8-4M70 54l-8-4"/></svg>
     <span class="quando" data-t="f4q">From day three</span>
     <h3 data-t="f4t">The Ingrown Monster</h3>
@@ -629,11 +755,12 @@ footer a svg{width:18px;height:18px;flex:none}
    </article>
   </div></div>
   <p class="nota-g" data-t="notaG">General guidance, not medical advice. Helen will tell you what's right for your skin.</p>
+  <div class="bloco-wa"><p class="prova"><span data-t="provaCuid">"Helen made me feel so comfortable and at ease" (Liz L, first Brazilian wax, Fresha)</span></p><a class="bt wa js-wa" href="#" data-origem="cuidados" data-wa="cuidados"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="waCuid">Ask Helen before your wax</span></a></div>
   <div class="prim rv">
    <div>
     <h3 data-t="primT">Nervous about your first time?</h3>
     <p data-t="primP">You're in good company. Plenty of Helen's reviews start the same way, and end with "I'll be back".</p>
-    <a class="bt" href="#agenda" data-t="primBt">Plan my first wax</a>
+    <a class="bt" href="#agenda"><span data-t="primBt">Plan my first wax</span></a>
    </div>
    <div>
     <blockquote>I'm usually very sensitive to pain and normally shave, so I was quite nervous, but my legs were almost painless.<cite>Lou B, Fresha, July 2026</cite></blockquote>
@@ -643,13 +770,13 @@ footer a svg{width:18px;height:18px;flex:none}
  </div>
 </section>
 
-<section class="helen" id="helen">
+<section class="helen" id="helen" data-dock="geral">
  <div class="wrap he-g">
   <div class="he-fotos rv">
    <div class="he-f1"><img src="img/cera.jpg" width="1200" height="861" alt="Helen preparing the wax in the studio" loading="lazy"></div>
    <div class="he-selo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#F6E7DF" stroke="#DE7C8A" stroke-width="3"/><g transform="translate(12 14) scale(.74)"><path d="M58 30C56 20 46 16 38 20C30 25 30 37 37 42C41 45 46 44 49 41M56 26C62 36 62 50 56 60C52 66 56 72 62 74M37 42C34 50 34 56 40 60M40 60C26 66 22 80 30 90C38 100 52 98 56 110C59 120 50 128 38 128C28 128 22 120 26 112C30 104 42 104 48 112" fill="none" stroke="#921C4A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(-106 16) scale(.64)"><path d="M276 66C284 54 292 44 304 32 M280 60Q271.8 51.6 261.3 56.7Q269.5 65.1 280 60ZM277.8 59.6L265 57.4 M286 52Q296.9 54.1 302.3 44.4Q291.4 42.3 286 52ZM288 51.1L299.1 45.9 M292 45Q286.1 36.3 276 39.2Q281.9 47.8 292 45ZM290.1 44.3L279.2 40.3 M298 38Q307.2 37.3 309.5 28.4Q300.3 29 298 38ZM299.4 36.8L307.2 30.3 M304 32Q310.2 26 306.4 18.2Q300.3 24.2 304 32ZM304.3 30.3L305.9 21 M314 62Q316.6 53 309.9 46.5Q307.3 55.5 314 62ZM313.5 60.1L310.7 49.6" fill="none" stroke="#DE7C8A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
   </div>
-  <div class="he-txt rv">
+  <div class="he-txt rv rv-seq">
    <p class="olho" data-t="heOlho">Meet Helen</p>
    <h2 data-th="heTit">Quick hands, <em>good chat</em>, a cup of something</h2>
    <p class="sub" data-t="heSub">Helen is a Brazilian waxing specialist with her own room on the second floor of 38 Dame Street, inside AL Beauty. Her clients talk about three things: how fast it is, how little it hurts, and how much they laugh.</p>
@@ -662,30 +789,34 @@ footer a svg{width:18px;height:18px;flex:none}
    <div class="ele">
     <b data-t="eleT">Lads, you're welcome too.</b>
     <span data-t="eleP">Male Brazilian, back, chest, arms and legs are all on the menu, with packages.</span>
-    <button type="button" class="bt cl" id="ver-ele" data-t="eleBt">See the men's menu</button>
+    <button type="button" class="bt cl" id="ver-ele"><span data-t="eleBt">See the men's menu</span></button>
    </div>
   </div>
  </div>
 </section>
 
-<section class="aval" id="avaliacoes">
+<section class="aval" id="avaliacoes" data-dock="aval">
  <div class="wrap">
   <div class="hn-topo">
-   <div class="rv">
+   <div class="rv rv-seq">
     <p class="olho" data-t="avOlho">Reviews</p>
     <h2 data-th="avTit">555 five-star reviews, <em>and counting</em></h2>
    </div>
    <div class="setas"><button type="button" class="seta ant" data-trilho="tr-av" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="seta prox" data-trilho="tr-av" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
   <div class="av-num rv">
-   <div><b>5.0</b><span data-t="av1">Fresha, 560 reviews</span></div>
-   <div><b>5.0</b><span data-t="av2">Treatwell, 67 reviews</span></div>
+   <div><b>5.0</b><span><span data-t="av1a">Fresha,</span> <span class="conta" data-n="560">560</span> <span data-t="av1b">reviews</span></span></div>
+   <div><b>5.0</b><span><span data-t="av2a">Treatwell,</span> <span class="conta" data-n="67">67</span> <span data-t="av1b">reviews</span></span></div>
    <div><b>5.0</b><span data-t="av3">Google</span></div>
   </div>
+  <div class="estrelas rv">
+   <div class="barra5" aria-hidden="true"><i style="--p:.991"></i></div>
+   <p><span class="conta" data-n="555">555</span> <span data-t="estrelasTx">of the 560 reviews on Fresha are five stars. The other five: four of 4 stars and one of 3.</span></p>
+  </div>
   <div class="car"><div class="trilho av-tr" id="tr-av">
-   <figure class="depo"><span class="est" aria-label="5 stars">★★★★★</span><q>Fastest and most painless wax I have experienced, would definitely recommend!</q><cite>NV, Fresha, October 2026</cite></figure>
-   <figure class="depo"><span class="est" aria-label="5 stars">★★★★★</span><q>From a gal waxing for 30 years, Helen provides the quickest, pain reduced service in her gorgeous salon.</q><cite>Ann-Marie H, Fresha, September 2026</cite></figure>
-   <figure class="depo"><span class="pt-tag">PT</span><span class="est" aria-label="5 stars">★★★★★</span><q>Melhor depiladora da Irlanda, sem dúvidas. Atenciosa, super profissional.</q><cite>Agata T, Fresha, February 2025</cite></figure>
+   <figure class="depo rv" style="--i:0"><span class="est" aria-label="5 stars">★★★★★</span><q>Fastest and most painless wax I have experienced, would definitely recommend!</q><cite>NV, Fresha, October 2026</cite></figure>
+   <figure class="depo rv" style="--i:1"><span class="est" aria-label="5 stars">★★★★★</span><q>From a gal waxing for 30 years, Helen provides the quickest, pain reduced service in her gorgeous salon.</q><cite>Ann-Marie H, Fresha, September 2026</cite></figure>
+   <figure class="depo rv" style="--i:2"><span class="pt-tag">PT</span><span class="est" aria-label="5 stars">★★★★★</span><q>Melhor depiladora da Irlanda, sem dúvidas. Atenciosa, super profissional.</q><cite>Agata T, Fresha, February 2025</cite></figure>
    <figure class="depo"><span class="est" aria-label="5 stars">★★★★★</span><q>I used to hate getting waxed, but the ladies here are so great.</q><cite>Janice B, Fresha, September 2026</cite></figure>
    <figure class="depo"><span class="est" aria-label="5 stars">★★★★★</span><q>Professional, friendly and great result. Super clean facilities. Will go again.</q><cite>Kevin B, Fresha, September 2026</cite></figure>
    <figure class="depo"><span class="pt-tag">PT</span><span class="est" aria-label="5 stars">★★★★★</span><q>Virilha completa, super rápido, com o mínimo de dor aceitável e de forma descontraída!</q><cite>Talita d, Fresha, September 2026</cite></figure>
@@ -695,9 +826,9 @@ footer a svg{width:18px;height:18px;flex:none}
  </div>
 </section>
 
-<section class="visita" id="visita">
+<section class="visita" id="visita" data-dock="visita">
  <div class="wrap">
-  <div class="rv" style="display:grid;gap:12px;max-width:760px">
+  <div class="rv rv-seq" style="display:grid;gap:12px;max-width:760px">
    <p class="olho" data-t="viOlho">Find us</p>
    <h2 data-th="viTit">Second floor, <em>38 Dame Street</em></h2>
    <p class="sub" data-t="viSub">Right in the city centre, between Trinity and Dublin Castle. Look for the pink blossom wall.</p>
@@ -717,23 +848,32 @@ footer a svg{width:18px;height:18px;flex:none}
      <h3 data-t="hrT">Opening hours</h3>
      <ul id="horas"></ul>
     </div>
+    <p class="prova" data-t="provaVi">5.0 on Google, Fresha and Treatwell</p>
     <div class="vi-bts">
-     <a class="bt wa js-wa" href="#" data-origem="visita"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="waHelen">WhatsApp Helen</span></a>
+     <a class="bt wa js-wa" href="#" data-origem="visita" data-wa="visita"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="waVisita">Ask Helen the way</span></a>
      <a class="bt cl" href="https://www.google.com/maps/dir/?api=1&amp;destination=Helen+Waxing+Studio+38+Dame+St+Dublin+2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="rota">Directions</span></a>
      <a class="bt cl" href="https://www.fresha.com/a/helen-waxing-studio-dublin-dame-street-38-ozvvf3re/all-offer?menu=true&amp;pId=1399462" target="_blank" rel="noopener">Fresha</a>
      <a class="bt cl" href="https://www.instagram.com/helenwaxingstudio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></a>
     </div>
    </div>
-   <div class="mapa rv"><iframe title="Map: Helen Waxing Studio, 38 Dame Street" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Helen+Waxing+Studio,+38+Dame+St,+Dublin+2,+D02+DF20&amp;output=embed"></iframe></div>
+   <div class="mapa" id="mapa" data-src="https://www.google.com/maps?q=Helen+Waxing+Studio,+38+Dame+St,+Dublin+2,+D02+DF20&amp;output=embed">
+    <div class="mapa-res">
+     <div class="m-sel" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#F6E7DF" stroke="#DE7C8A" stroke-width="3"/><g transform="translate(12 14) scale(.74)"><path d="M58 30C56 20 46 16 38 20C30 25 30 37 37 42C41 45 46 44 49 41M56 26C62 36 62 50 56 60C52 66 56 72 62 74M37 42C34 50 34 56 40 60M40 60C26 66 22 80 30 90C38 100 52 98 56 110C59 120 50 128 38 128C28 128 22 120 26 112C30 104 42 104 48 112" fill="none" stroke="#921C4A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(-106 16) scale(.64)"><path d="M276 66C284 54 292 44 304 32 M280 60Q271.8 51.6 261.3 56.7Q269.5 65.1 280 60ZM277.8 59.6L265 57.4 M286 52Q296.9 54.1 302.3 44.4Q291.4 42.3 286 52ZM288 51.1L299.1 45.9 M292 45Q286.1 36.3 276 39.2Q281.9 47.8 292 45ZM290.1 44.3L279.2 40.3 M298 38Q307.2 37.3 309.5 28.4Q300.3 29 298 38ZM299.4 36.8L307.2 30.3 M304 32Q310.2 26 306.4 18.2Q300.3 24.2 304 32ZM304.3 30.3L305.9 21 M314 62Q316.6 53 309.9 46.5Q307.3 55.5 314 62ZM313.5 60.1L310.7 49.6" fill="none" stroke="#DE7C8A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+     <b>38 Dame Street</b>
+     <span data-t="mapaTx">2nd floor, inside AL Beauty, Dublin 2</span>
+     <a class="bt" href="https://www.google.com/maps/dir/?api=1&amp;destination=Helen+Waxing+Studio+38+Dame+St+Dublin+2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span data-t="mapaBt">Open in Google Maps</span></a>
+    </div>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="final">
- <div class="wrap rv">
+<section class="final" id="contato" data-sem-dock>
+ <div class="wrap rv rv-seq">
   <h2 data-th="fiTit">Stay smooth <em>for the week</em></h2>
   <p data-t="fiP">Plan it here, send it on WhatsApp, and Helen gets back to you with a time.</p>
-  <a class="bt js-wa" href="#" data-origem="final"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span data-t="waHelen">WhatsApp Helen</span></a>
+  <a class="bt js-wa" href="#" data-origem="final" data-wa="geral"><img class="bt-av" src="img/helen-80.jpg" srcset="img/helen-80.jpg 1x, img/helen-160.jpg 2x" alt="" width="50" height="50"><span data-t="waHelen">Message Helen</span></a>
+  <p class="prova" data-t="provaFim">5.0 on Fresha from 560 reviews</p>
   <p class="aviso" data-t="aviso">Preview: this button will open the studio's WhatsApp once the site is live.</p>
  </div>
 </section>
@@ -753,18 +893,18 @@ footer a svg{width:18px;height:18px;flex:none}
     <li><span data-t="ftH">Mon to Sat, 9am to 7pm. Sunday closed.</span></li>
    </ul></div>
   </div>
-  <div class="ft-base">
-   <span>© 2026 Helen Waxing Studio</span>
-   <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Website by Sentiero AI</a>
+  <div class="rod-fim">
+   <p>&copy; 2026 Helen Waxing Studio · Dublin 2</p>
+   <p class="credito">Website by <a href="https://instagram.com/wxrtiz" target="_blank" rel="noopener">Sentiero AI</a></p>
   </div>
  </div>
 </footer>
 
-<a class="wa-flut js-wa" href="#" data-origem="flutuante" aria-label="WhatsApp Helen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg></a>
-<div class="mbar">
- <a class="bt cl" href="#agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-t="ctaPlan">Plan my wax</span></a>
- <a class="bt wa js-wa" href="#" data-origem="barra"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.7 1.1 1.5 1.8 2.6 2.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.3.1.8-.1 1.4z"/></svg><span>WhatsApp</span></a>
-</div>
+<nav class="dock" aria-label="Quick contact">
+ <a class="dock-2" href="#agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-t="dock2">Plan my wax</span></a>
+ <a class="dock-wa js-wa" href="#" data-origem="barra" data-wa="geral"><img class="dock-av" src="img/helen-80.jpg" srcset="img/helen-80.jpg 1x, img/helen-160.jpg 2x" alt="" width="42" height="42"><span><span class="dock-rot">Message Helen</span><small data-t="dockProva">5.0 · 560 reviews</small></span></a>
+</nav>
+<a class="wa-flut js-wa" href="#" data-origem="flutuante" data-wa="geral"><img class="dock-av" src="img/helen-80.jpg" srcset="img/helen-80.jpg 1x, img/helen-160.jpg 2x" alt="" width="48" height="48"><span><span class="dock-rot">Message Helen</span><small data-t="dockProva">5.0 · 560 reviews</small></span></a>
 
 <script>
 (function(){"use strict";
@@ -823,6 +963,14 @@ var EN={
  ev_ferias:"holiday",ev_casamento:"wedding",ev_encontro:"date night",ev_outro:"special day",
  per_manha:"morning",per_tarde:"afternoon",per_noite:"evening",per_qualquer:"any time",
  waGeral:"Hi Helen! I found you through your website and I'd like to book a wax.",
+ wa_agenda:"Hi Helen! I'd like to book a wax. Which days do you have free?",
+ wa_preco:"Hi Helen! I have a question about your prices.",wa_precoItens:"Hi Helen! I have a question about the price of: {i}.",
+ wa_cuidados:"Hi Helen! I have a question about getting ready for my wax.",
+ wa_aval:"Hi Helen! I saw your reviews and I'd like to book a wax.",
+ wa_visita:"Hi Helen! I'm coming to 38 Dame Street. How do I find your room on the second floor?",
+ rot_geral:"Message Helen",rot_agenda:"Ask Helen for a day",rot_preco:"Ask about a price",rot_cuidados:"Ask before your wax",rot_aval:"Book with Helen",rot_visita:"Ask the way",rot_resultado:"Send my plan",
+ peloCurto:"Still too short for the wax to grip. Ready {q}.",peloOk:"Long enough for the wax to grip.",
+ tiAria:"Pull the wax",
  copiado:"Copied!",
  pk:"Packages",ar:"Single areas",menos:"save €{n}",
  meses:["January","February","March","April","May","June","July","August","September","October","November","December"],
@@ -831,7 +979,7 @@ var EN={
 };
 var PT={
  n1:"Planeje sua depilação",n2:"Preços",n3:"Preparo e cuidados",n4:"Avaliações",n5:"Como chegar",n6:"Conheça a Helen",
- waHelen:"WhatsApp da Helen",ctaPlan:"Planejar minha depilação",
+ waHelen:"Chamar a Helen",ctaPlan:"Planejar minha depilação",
  h1:"Coloque a depilação na agenda.",
  lead:"Especialista em depilação brasileira no segundo andar do 38 da Dame Street. Diga quando raspou ou depilou pela última vez, veja o dia em que você já pode marcar e os preços, e mande tudo para a Helen no WhatsApp.",
  notaFresha:"560 avaliações<br>no Fresha",agendaMeme:"Brazilian Wax at Helen Waxing",agendaMeme2:"A reunião mais importante do dia",
@@ -883,6 +1031,21 @@ var PT={
  ev_ferias:"uma viagem",ev_casamento:"um casamento",ev_encontro:"um encontro",ev_outro:"uma data especial",
  per_manha:"de manhã",per_tarde:"à tarde",per_noite:"no fim da tarde",per_qualquer:"qualquer horário",
  waGeral:"Oi, Helen! Vi o seu site e quero marcar uma depilação.",
+ wa_agenda:"Oi, Helen! Quero marcar uma depilação. Quais dias você tem livres?",
+ wa_preco:"Oi, Helen! Tenho uma dúvida sobre os preços.",wa_precoItens:"Oi, Helen! Tenho uma dúvida sobre o preço de: {i}.",
+ wa_cuidados:"Oi, Helen! Tenho uma dúvida sobre como me preparar para a depilação.",
+ wa_aval:"Oi, Helen! Vi as suas avaliações e quero marcar uma depilação.",
+ wa_visita:"Oi, Helen! Vou até a 38 Dame Street. Como eu acho a sua sala no segundo andar?",
+ rot_geral:"Chamar a Helen",rot_agenda:"Pedir um dia",rot_preco:"Perguntar um preço",rot_cuidados:"Tirar uma dúvida",rot_aval:"Marcar com a Helen",rot_visita:"Perguntar o caminho",rot_resultado:"Mandar meu plano",
+ peloCurto:"Ainda curto para a cera pegar. Fica no ponto {q}.",peloOk:"Já tem tamanho para a cera pegar.",
+ tiAria:"Puxar a cera",
+ tiOlho:"O que a Helen faz o dia todo",tiTit:"Espalha, agarra, <em>puxa.</em>",tiSub:"A cera precisa segurar o pelo para tirar pela raiz, e ela só segura quando o pelo tem mais ou menos o tamanho de um grão de arroz. Por isso o planner aqui embaixo conta os dias.",tiLiso:"lisinha",tiDica:"Toque na pele para ver de novo.",
+ arroz:"grão de arroz",lg6:"hoje",
+ waPreco:"Perguntar um preço à Helen",waCuid:"Tirar uma dúvida com a Helen",waVisita:"Perguntar o caminho",
+ provaRes:"A Helen fala inglês e português (Treatwell)",provaCuid:"Liz L, na primeira depilação brasileira, no Fresha: \"Helen made me feel so comfortable and at ease\"",provaVi:"Nota 5,0 no Google, no Fresha e no Treatwell",provaFim:"Nota 5,0 no Fresha, com 560 avaliações",
+ dock2:"Planejar",dockProva:"5,0 · 560 avaliações",
+ av1a:"Fresha,",av1b:"avaliações",av2a:"Treatwell,",estrelasTx:"das 560 avaliações no Fresha são 5 estrelas. As outras cinco: quatro de 4 estrelas e uma de 3.",
+ mapaTx:"2º andar, na AL Beauty, Dublin 2",mapaBt:"Abrir no Google Maps",
  copiado:"Copiado!",
  pk:"Pacotes",ar:"Áreas separadas",menos:"economiza €{n}",
  meses:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],
@@ -977,12 +1140,24 @@ function estado(){
  else{sug=proxAberto(m0)}
  return {modo:modo,n:n,ult:ult,pronta:pronta,m0:m0,m1:m1,ev:ev,evTipo:evTipo,aviso:aviso,sug:sug}
 }
+var pelosFeitos=false;
+function rnd(i,s){var x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x)}
+function desenhaPelo(s){
+ var pp=$("#pelo-pele");
+ if(!pelosFeitos){pelosFeitos=true;var h="";for(var i=0;i<30;i++){var x=3+i*(80/30)+rnd(i,1)*2.2,r=12+rnd(i,2)*26,a=36+rnd(i,3)*8;h+='<i style="left:'+x.toFixed(1)+'%;height:'+a.toFixed(0)+'px;--r:'+r.toFixed(0)+'deg"></i>'}pp.insertAdjacentHTML("beforeend",h)}
+ /* tamanho do pelo em relação ao ponto da cera (1 = grão de arroz): 14 dias depois de raspar, 3 semanas depois da cera */
+ var f=s.modo==="raspou"?s.n/14:(s.modo==="cera"?s.n*7/21:1.25);f=Math.max(.07,Math.min(1.3,f));
+ pp.style.setProperty("--len",(f*40/38).toFixed(3));
+ var ok=f>=1;$("#pelo").classList.toggle("pega",ok);
+ $("#pelo-tx").textContent=ok?T("peloOk"):F("peloCurto",{q:quando(s.pronta)});
+}
 function desenhaRegua(s){
  var r=$("#dias"),rot=$("#regua-t"),out=$("#regua-v");
  $("#regua").hidden=(s.modo==="cresceu");
  if(s.modo==="raspou"){r.max=28;rot.textContent=T("regS");out.textContent=s.n===0?T("d0"):(s.n===1?T("d1"):F("dN",{n:s.n}))}
  else if(s.modo==="cera"){r.max=10;if(+r.value<1)r.value=1;rot.textContent=T("regW");out.textContent=s.n===1?T("w1"):F("wN",{n:s.n})}
 }
+var diaAntes={};
 function desenhaCal(s){
  var ini=addD(HOJE,-dw(HOJE)+pag*42),h="";
  $("#cal-mes").textContent=fmtDM(ini)+(lang==="pt"?" a ":" to ")+fmtDM(addD(ini,41));
@@ -994,11 +1169,13 @@ function desenhaCal(s){
   else if(t<s.pronta)c.push("cresce");
   else if(t>=s.m0&&t<=s.m1)c.push("melhor");
   else c.push("pronta");
-  if(t===HOJE){c.push("hoje");tag=T("hoje")}
+  if(t===HOJE){c.push("hoje");tag=" ("+T("hoje")+")"}
   if(s.ev&&t===s.ev)c.push("evento");
   if(escDia===t)c.push("esc");
-  var d=new Date(t).getUTCDate();
-  h+='<button type="button" class="'+c.join(" ")+'" data-d="'+t+'"'+(dis?" disabled":"")+' aria-label="'+fmt(t)+'"'+(escDia===t?' aria-pressed="true"':'')+'>'+(tag?'<small>'+tag+'</small>':'')+d+'</button>';
+  var d=new Date(t).getUTCDate(),k=c.join(" "),st="";
+  if(diaAntes[t]!=null&&diaAntes[t]!==k){c.push("muda");st=' style="--k:'+i+'"'}
+  diaAntes[t]=k;
+  h+='<button type="button" class="'+c.join(" ")+'"'+st+' data-d="'+t+'"'+(dis?" disabled":"")+' aria-label="'+fmt(t)+tag+'"'+(escDia===t?' aria-pressed="true"':'')+'>'+d+'</button>';
  }
  $("#dias-g").innerHTML=h;
  $("#cal-ant").disabled=pag<=0;$("#cal-prox").disabled=pag>=2;
@@ -1016,9 +1193,13 @@ function desenhaLinha(s){
  var dica=$("#ev-dica");if(s.aviso){dica.hidden=false;dica.textContent=T(s.aviso)}else dica.hidden=true;
  $("#ev-limpa").hidden=!$("#ev-data").value;
 }
+var totAntes=0;
+function contaTotal(n){var el=$("#res-preco"),de=totAntes;totAntes=n;
+ if(de===n||matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=euro(n);return}
+ var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/450);el.textContent=euro(Math.round(de+(n-de)*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)}
 function mensagem(s){
  var L=escolhidos(),tot=L.reduce(function(a,x){return a+x.p},0),min=L.reduce(function(a,x){return a+x.m},0);
- $("#res-preco").textContent=euro(tot);$("#res-tempo").textContent=L.length?F("tempo",{m:min}):T("nada");
+ contaTotal(tot);$("#res-tempo").textContent=L.length?F("tempo",{m:min}):T("nada");
  var vez=($("input[name=vez]:checked")||{}).value,per=($("input[name=per]:checked")||{}).value||"qualquer";
  var m=[T("msgOi"),""];
  m.push("- "+(vez==="volta"?T("msgVolta"):T("msgPrim")));
@@ -1036,9 +1217,11 @@ function atualiza(){
  var s=estado();
  if(!escManual||(escDia!=null&&(escDia<s.pronta||!aberto(escDia))))escDia=s.sug,escManual=false;
  var alvo=Math.floor((addD(escDia||HOJE,0)-addD(HOJE,-dw(HOJE)))/DIA/42);if(!atualiza.navegou)pag=Math.max(0,Math.min(2,alvo));
- desenhaRegua(s);desenhaCal(s);desenhaLinha(s);comboDica();
+ desenhaRegua(s);desenhaPelo(s);desenhaCal(s);desenhaLinha(s);comboDica();
  msgAtual=mensagem(s);$("#res-msg").textContent=msgAtual;
  $("#res-wa").href=wa(msgAtual);
+ /* o planner termina quando há serviço escolhido e um dia tocado: a barra passa a "Mandar meu plano" */
+ if(escManual&&escolhidos().length&&window.waResultado&&!atualiza.fim){atualiza.fim=true;window.waResultado()}
 }
 $("#dias-g").addEventListener("click",function(e){var b=e.target.closest(".dia");if(!b||b.disabled)return;escDia=+b.dataset.d;escManual=true;atualiza.navegou=true;track("planner_dia",{dia:fmtISO(escDia)});atualiza()});
 $("#cal-ant").addEventListener("click",function(){pag=Math.max(0,pag-1);atualiza.navegou=true;desenhaCal(estado())});
@@ -1051,11 +1234,15 @@ $("#ev-data").addEventListener("change",function(){escManual=false;atualiza.nave
 $("#ev-limpa").addEventListener("click",function(){$("#ev-data").value="";$$("input[name=ev]").forEach(function(i){i.checked=false});escManual=false;atualiza.navegou=false;atualiza()});
 $("#res-copia").addEventListener("click",function(){var b=this;function ok(){b.textContent=T("copiado");setTimeout(function(){b.textContent=T("resCopia")},1600)}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msgAtual).then(ok,ok);else{var ta=document.createElement("textarea");ta.value=msgAtual;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();ok()}
- track("planner_copia",{})});
+ track("planner_copia",{});if(window.waResultado&&!atualiza.fim){atualiza.fim=true;window.waResultado()}});
 
 /* ---------- WhatsApp em todo lugar ---------- */
+function msgWa(k){
+ if(k==="resultado")return msgAtual;
+ if(k==="preco"){var L=escolhidos();if(L.length)return F("wa_precoItens",{i:L.map(function(x){return x.n}).join(", ")})}
+ return k&&k!=="geral"&&T("wa_"+k)?T("wa_"+k):T("waGeral")}
 document.addEventListener("click",function(e){var a=e.target.closest(".js-wa");if(!a)return;
- var txt=a.id==="res-wa"?msgAtual:T("waGeral");a.href=wa(txt);track("whatsapp",{origem:a.dataset.origem||""});
+ var txt=msgWa(a.dataset.wa||"geral");a.href=wa(txt);track("whatsapp",{origem:a.dataset.origem||"",assunto:a.dataset.wa||""});
  if(!WHATSAPP_NUMBER){/* prévia: o wa.me sem número deixa a pessoa escolher o contato */}
 });
 
@@ -1078,11 +1265,13 @@ function setLang(l){
  lang=l;document.documentElement.lang=l==="pt"?"pt-BR":"en-IE";
  $$("[data-t]").forEach(function(e){e.textContent=T(e.getAttribute("data-t"))});
  $$("[data-th]").forEach(function(e){e.innerHTML=T(e.getAttribute("data-th"))});
- $$(".idioma button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
+ $$("[data-t-aria]").forEach(function(e){e.setAttribute("aria-label",T(e.getAttribute("data-t-aria")))});
+ $$(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
  setH1(T("h1"));desenhaCardapio();desenhaHorario();atualiza();
+ if(window.waIdioma)window.waIdioma();
  try{localStorage.setItem("hel-lang",l)}catch(e){}
 }
-$$(".idioma button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);track("idioma",{l:b.dataset.lang})})});
+$$(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.lang);track("idioma",{l:b.dataset.lang})})});
 
 /* ---------- carrosséis ---------- */
 $$(".seta").forEach(function(b){var tr=document.getElementById(b.dataset.trilho);
@@ -1090,12 +1279,72 @@ $$(".seta").forEach(function(b){var tr=document.getElementById(b.dataset.trilho)
 function setasEstado(){$$(".trilho").forEach(function(tr){var ant=$('.seta.ant[data-trilho="'+tr.id+'"]'),prox=$('.seta.prox[data-trilho="'+tr.id+'"]');if(!ant)return;ant.disabled=tr.scrollLeft<4;prox.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4})}
 $$(".trilho").forEach(function(tr){tr.addEventListener("scroll",setasEstado,{passive:true})});window.addEventListener("resize",setasEstado);
 
-/* ---------- reveal ---------- */
-if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});$$(".rv").forEach(function(e){io.observe(e)})}
-else $$(".rv").forEach(function(e){e.classList.add("in")});
+/* ---------- entrada das seções ---------- */
+/* só esconde o que está abaixo da tela depois da primeira rolagem: o print de página inteira (e quem não rola) nunca vê bloco vazio */
+var H=document.documentElement,RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if("IntersectionObserver" in window&&!RED){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+ $$(".rv").forEach(function(e){io.observe(e)});
+ var liga=function(){if(H.classList.contains("rv-on"))return;H.classList.add("rv-on");["scroll","wheel","touchmove"].forEach(function(ev){removeEventListener(ev,liga)})};
+ ["scroll","wheel","touchmove"].forEach(function(ev){addEventListener(ev,liga,{passive:true})});
+}else $$(".rv").forEach(function(e){e.classList.add("in")});
+
+/* ---------- números que contam (avaliações verdadeiras do Fresha e do Treatwell) ---------- */
+if("IntersectionObserver" in window){
+ var ioN=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;ioN.unobserve(e.target);var el=e.target,n=+el.dataset.n;
+  if(RED||!H.classList.contains("rv-on")){el.textContent=n;return}
+  var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
+ $$(".conta").forEach(function(e){ioN.observe(e)});
+}
+
+/* ---------- mapa: entra quando a caixa chega perto da tela; antes disso fica o cartão com o endereço ---------- */
+(function(){var m=$("#mapa");if(!m)return;
+ function poe(){if(m.querySelector("iframe"))return;var f=document.createElement("iframe");f.title="Map: Helen Waxing Studio, 38 Dame Street";f.referrerPolicy="no-referrer-when-downgrade";f.src=m.dataset.src;f.style.opacity="0";f.style.transition="opacity .4s";f.onload=function(){f.style.opacity="1"};m.appendChild(f)}
+ if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();poe()}},{rootMargin:"300px 0px"});o.observe(m)}else poe();
+})();
+
+/* ---------- assinatura: a espátula espalha a cera com a rolagem e a cera sai de uma vez com os pelos ---------- */
+(function(){var pele=$("#pele");if(!pele)return;
+ var camada=$("#cera-camada"),esp=$("#espatula"),h="";
+ for(var i=0;i<64;i++){var x=7+rnd(i,4)*86,y=30+rnd(i,5)*36,alt=13+rnd(i,6)*12,r=18+rnd(i,7)*30;h+='<i style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;height:'+alt.toFixed(0)+'px;transform:rotate('+r.toFixed(0)+'deg)"></i>'}
+ $("#pelos-tira").innerHTML=h;
+ if(RED){pele.classList.add("puxou");return}
+ var puxou=false,auto=false;
+ function pinta(p){camada.style.transform="scaleX("+p.toFixed(3)+")";esp.style.transform="translateX("+Math.round(p*pele.clientWidth*.84)+"px) rotate("+(-16+p*10).toFixed(1)+"deg)"}
+ function puxa(){if(puxou)return;puxou=true;pinta(1);pele.classList.add("puxou")}
+ function volta(){puxou=false;pele.classList.add("volta");pele.classList.remove("puxou");void pele.offsetWidth;pele.classList.remove("volta")}
+ function rola(){if(auto)return;var r=pele.getBoundingClientRect(),vh=innerHeight,p=(vh*.95-r.top)/(vh*.42);p=Math.max(0,Math.min(1,p));
+  if(p<.12&&puxou)volta();
+  if(!puxou){pinta(Math.min(1,p/.85));if(p>=1)puxa()}}
+ var pend=false;addEventListener("scroll",function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;rola()})},{passive:true});
+ pele.addEventListener("click",function(){if(auto)return;auto=true;if(puxou)volta();var t0=performance.now();
+  (function passo(t){var p=Math.min(1,(t-t0)/900);pinta(p);if(p<1)requestAnimationFrame(passo);else setTimeout(function(){puxa();setTimeout(function(){auto=false},700)},200)})(t0);track("assinatura",{})});
+ addEventListener("resize",function(){if(!puxou)rola()});
+ rola();
+})();
+
+/* ---------- WhatsApp que leva ao clique (modelo whatsapp-cta.html) ---------- */
+(function(){
+ var dock=$(".dock"),fl=$(".wa-flut"),alvos=[dock&&$(".dock-wa",dock),fl].filter(Boolean);
+ var topo=$(".hero .ctas")||$(".hero"),chave="geral",feito=false,topoFora=false;
+ function mostra(){var fim=[].some.call(fins,function(f){return f._v});var on=topoFora&&!fim;[dock,fl].forEach(function(x){if(x)x.classList.toggle("on",on)})}
+ function rotulo(k,anima){chave=k;alvos.forEach(function(a){a.dataset.wa=k;var r=$(".dock-rot",a),t=T("rot_"+k)||T("rot_geral");if(r.textContent===t)return;
+  if(!anima||RED){r.textContent=t;return}a.classList.add("troca");setTimeout(function(){r.textContent=t;a.classList.remove("troca")},200)})}
+ var fins=$$("[data-sem-dock],body>footer");
+ if("IntersectionObserver" in window){
+  new IntersectionObserver(function(e){topoFora=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;mostra()}).observe(topo);
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){e.target._v=e.isIntersecting});mostra()});fins.forEach(function(f){io2.observe(f)});
+  var secs=$$("[data-dock]"),sec=new IntersectionObserver(function(es){es.forEach(function(e){e.target._d=e.isIntersecting});if(feito)return;
+   var ult=null;secs.forEach(function(s){if(s._d)ult=s});if(ult)rotulo(ult.dataset.dock,true)},{rootMargin:"-45% 0px -45% 0px"});
+  secs.forEach(function(s){sec.observe(s)});
+ }
+ window.waResultado=function(){feito=true;rotulo("resultado",true);alvos.forEach(function(a){a.classList.remove("brilho");void a.offsetWidth;a.classList.add("brilho")});track("planner_fim",{})};
+ window.waIdioma=function(){rotulo(chave,false)};
+ rotulo("geral",false);
+})();
 
 /* ---------- início ---------- */
-var l0="en";try{l0=localStorage.getItem("hel-lang")||(Q.get("lang")==="pt"?"pt":"en")}catch(e){}
+var l0=/^pt/i.test(navigator.language||"")?"pt":"en";try{l0=localStorage.getItem("hel-lang")||l0}catch(e){}
 if(Q.get("lang"))l0=Q.get("lang")==="pt"?"pt":"en";
 setLang(l0);setasEstado();
 setInterval(desenhaHorario,60000);
